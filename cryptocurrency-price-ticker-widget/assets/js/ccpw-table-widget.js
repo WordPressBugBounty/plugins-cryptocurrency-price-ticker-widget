@@ -15,9 +15,16 @@ jQuery(document).ready(function ($) {
     return $("<span>").addClass(cls).text(value);
   }
 
+  function ccpw_plain_string(value) {
+    return typeof value === "string" ? value : "";
+  }
+
   $.fn.ccpwDatatable = function () {
-    table_id = $(this).attr("id");
     var $ccpw_table = $(this);
+    $ccpw_table.removeAttr("data-language");
+    $ccpw_table.removeData("language");
+    table_id = $ccpw_table.attr("id");
+
     var columns = [];
     var rtype = $ccpw_table.data("rtype");
     var coinList = $ccpw_table.data("coin-list");
@@ -27,13 +34,14 @@ jQuery(document).ready(function ($) {
     var pagination = $ccpw_table.data("pagination");
     var fiatCurrency = $ccpw_table.data("currency-type");
     var requiredCurrencies = $ccpw_table.data("required-currencies");
-    var prevtext = $ccpw_table.data("prev-coins");
-    var nexttext = $ccpw_table.data("next-coins");
-    var zeroRecords = $ccpw_table.data("zero-records");
     var currencyLink = $ccpw_table.data("currency-slug");
     var dynamicLink = $ccpw_table.data("dynamic-link");
-    var loadingLbl = $ccpw_table.data("loadinglbl");
     var numberFormat = $ccpw_table.data("number-formating");
+    var ccpwLanguage =
+      window.ccpw_js_objects && ccpw_js_objects.language
+        ? ccpw_js_objects.language
+        : {};
+    var ccpwPaginate = ccpwLanguage.paginate || {};
     $ccpw_table.find("thead th").each(function (index) {
       var thisTH = $(this);
       var index = thisTH.data("index");
@@ -249,15 +257,15 @@ jQuery(document).ready(function ($) {
       processing: true,
       dom: '<"top"iflp<"clear">>rt<"bottom"iflp<"clear">>',
       language: {
-        processing: loadingLbl,
-        loadingRecords: loadingLbl,
+        processing: ccpw_plain_string(ccpwLanguage.processing),
+        loadingRecords: ccpw_plain_string(ccpwLanguage.loadingRecords),
+        zeroRecords: ccpw_plain_string(ccpwLanguage.zeroRecords),
+        emptyTable: ccpw_plain_string(ccpwLanguage.emptyTable),
         paginate: {
-          next: nexttext,
-          previous: prevtext,
+          next: ccpw_plain_string(ccpwPaginate.next),
+          previous: ccpw_plain_string(ccpwPaginate.previous),
         },
       },
-      zeroRecords: zeroRecords,
-      emptyTable: zeroRecords,
       renderer: {
         header: "bootstrap",
       },
@@ -284,9 +292,26 @@ jQuery(document).ready(function ($) {
     });
   };
 
-  $(".ccpw_table_widget").each(function () {
-    $.fn.dataTable.ext.errMode = "none";
-    $(this).ccpwDatatable();
+  var ccpwTableIds =
+    window.ccpw_js_objects && $.isArray(ccpw_js_objects.table_ids)
+      ? ccpw_js_objects.table_ids
+      : [];
+
+  $.each(ccpwTableIds, function (_, tableId) {
+    if (typeof tableId !== "string" || !/^ccpw-datatable-\d+$/.test(tableId)) {
+      return;
+    }
+    var matches = document.querySelectorAll('[id="' + tableId + '"]');
+    $.each(matches, function (_, tableEl) {
+      if (!tableEl || tableEl.tagName !== "TABLE") {
+        return;
+      }
+      if (tableEl.hasAttribute("data-language")) {
+        return;
+      }
+      $.fn.dataTable.ext.errMode = "none";
+      $(tableEl).ccpwDatatable();
+    });
   });
 
   if (table_id) {

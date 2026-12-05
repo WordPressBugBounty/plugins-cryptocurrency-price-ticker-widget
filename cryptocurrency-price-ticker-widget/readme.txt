@@ -4,7 +4,7 @@ Tags: cryptocurrency,coinmarketcap, cryptocurrency price ticker, Crypto Widgets,
 Requires at least:6.0
 Tested up to: 7.1
 Requires PHP:7.2
-Stable tag: 2.10.3
+Stable tag: 2.10.4
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html 
 Donate link: https://coolplugins.net/donate-and-support-cool-plugins/
@@ -182,6 +182,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 8. Cryptocurrency Widgets Pro - Price cards & more layouts.
 
 == Changelog == 
+
+= Version 2.10.4| 5th December 2026 =
+* Fixed: Advanced Table script no longer initializes untrusted tables.
+* Fixed: Empty-table text now comes from the plugin, not the table element.
 
 = Version 2.10.3| 16 June 2026 =
 *  Improved: Cleaned up the notice registration logic for better readability.

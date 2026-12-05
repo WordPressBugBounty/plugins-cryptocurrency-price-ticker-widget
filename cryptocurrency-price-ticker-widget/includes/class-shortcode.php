@@ -10,6 +10,16 @@ if (!class_exists('CPTW_Shortcode')) {
         use CCPW_Helper_Functions;
 
         /**
+         * Element IDs of Advanced Tables rendered during this request.
+         *
+         * The table script initialises only these ids. It must not scan the
+         * page for the widget class, because post content can include that class.
+         *
+         * @var string[]
+         */
+        private $ccpw_rendered_table_ids = array();
+
+        /**
          * Constructor method to initialize the plugin.
          * Registers the main plugin shortcode for the list widget.
          */
@@ -345,6 +355,7 @@ if (!class_exists('CPTW_Shortcode')) {
                         $output .= $credit_html;
                     }
                     $output .= '</div>';
+                    $this->ccpw_register_rendered_table($post_id);
                     break;
             }
 
@@ -683,6 +694,47 @@ if (!class_exists('CPTW_Shortcode')) {
         }
 
         /**
+         * Record a rendered Advanced Table and send its id to the table script.
+         *
+         * @param int $post_id Widget post ID.
+         */
+        private function ccpw_register_rendered_table($post_id)
+        {
+            $table_id = 'ccpw-datatable-' . absint($post_id);
+
+            if (!in_array($table_id, $this->ccpw_rendered_table_ids, true)) {
+                $this->ccpw_rendered_table_ids[] = $table_id;
+            }
+
+            if (!wp_script_is('ccpw-table-script', 'registered')) {
+                return;
+            }
+
+            $loading = wp_strip_all_tags(__('Loading...', 'cryptocurrency-price-ticker-widget'));
+            $empty = wp_strip_all_tags(__('No Coin Found', 'cryptocurrency-price-ticker-widget'));
+
+            wp_localize_script(
+                'ccpw-table-script',
+                'ccpw_js_objects',
+                array(
+                    'ajax_url' => admin_url('admin-ajax.php'),
+                    'wp_nonce' => wp_create_nonce('ccpwf-tbl-widget'),
+                    'table_ids' => array_values($this->ccpw_rendered_table_ids),
+                    'language' => array(
+                        'processing' => $loading,
+                        'loadingRecords' => $loading,
+                        'zeroRecords' => $empty,
+                        'emptyTable' => $empty,
+                        'paginate' => array(
+                            'next' => wp_strip_all_tags(__('Next', 'cryptocurrency-price-ticker-widget')),
+                            'previous' => wp_strip_all_tags(__('Previous', 'cryptocurrency-price-ticker-widget')),
+                        ),
+                    ),
+                )
+            );
+        }
+
+        /**
          * Enqueue necessary assets according to the widget type.
          *
          * This function loads required scripts and stylesheets based on the widget type.
@@ -749,16 +801,7 @@ if (!class_exists('CPTW_Shortcode')) {
                     // Enqueue custom DataTables stylesheet
                     wp_enqueue_style('ccpw-custom-datatable-style', CCPWF_URL . 'assets/css/ccpw-custom-datatable.min.css', array(), CCPWF_VERSION, 'all');
                     // Enqueue table widget script
-                    wp_enqueue_script('ccpw-table-script', CCPWF_URL . 'assets/js/ccpw-table-widget.min.js', array('jquery'), CCPWF_VERSION, true);
-                    // Localize script with necessary data
-                    wp_localize_script(
-                        'ccpw-table-script',
-                        'ccpw_js_objects',
-                        array(
-                            'ajax_url' => admin_url('admin-ajax.php'),
-                            'wp_nonce' => wp_create_nonce('ccpwf-tbl-widget'),
-                        )
-                    );
+                    wp_enqueue_script('ccpw-table-script', CCPWF_URL . 'assets/js/ccpw-table-widget.min.js', array('jquery', 'ccpw-datatable', 'ccpw-headFixer'), CCPWF_VERSION, true);
                     // Enqueue Numeral.js for number formatting
                     wp_enqueue_script('ccpw-numeral', CCPWF_URL . 'assets/js/numeral.min.js', array('jquery', 'ccpw-table-script'), CCPWF_VERSION, true);
                     // Enqueue tablesort script for table sorting functionality
