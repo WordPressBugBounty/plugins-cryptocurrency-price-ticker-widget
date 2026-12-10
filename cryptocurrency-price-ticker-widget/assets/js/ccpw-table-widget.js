@@ -225,6 +225,19 @@ jQuery(document).ready(function ($) {
       });
     });
 
+    var tableNode = $ccpw_table.get(0);
+    var dataAttrs = [];
+    var attrIndex;
+    for (attrIndex = 0; attrIndex < tableNode.attributes.length; attrIndex++) {
+      if (tableNode.attributes[attrIndex].name.indexOf("data-") === 0) {
+        dataAttrs.push(tableNode.attributes[attrIndex].name);
+      }
+    }
+    for (attrIndex = 0; attrIndex < dataAttrs.length; attrIndex++) {
+      tableNode.removeAttribute(dataAttrs[attrIndex]);
+    }
+    $ccpw_table.removeData();
+
     $ccpw_table.DataTable({
       deferRender: true,
       serverSide: true,
@@ -301,6 +314,12 @@ jQuery(document).ready(function ($) {
     if (typeof tableId !== "string" || !/^ccpw-datatable-\d+$/.test(tableId)) {
       return;
     }
+    var allowedKeys =
+      window.ccpw_js_objects &&
+      ccpw_js_objects.table_keys &&
+      $.isArray(ccpw_js_objects.table_keys[tableId])
+        ? ccpw_js_objects.table_keys[tableId]
+        : [];
     var matches = document.querySelectorAll('[id="' + tableId + '"]');
     $.each(matches, function (_, tableEl) {
       if (!tableEl || tableEl.tagName !== "TABLE") {
@@ -309,6 +328,11 @@ jQuery(document).ready(function ($) {
       if (tableEl.hasAttribute("data-language")) {
         return;
       }
+      var tableKey = tableEl.getAttribute("data-ccpw-key");
+      if ($.inArray(tableKey, allowedKeys) === -1) {
+        return;
+      }
+      tableEl.removeAttribute("data-ccpw-key");
       $.fn.dataTable.ext.errMode = "none";
       $(tableEl).ccpwDatatable();
     });

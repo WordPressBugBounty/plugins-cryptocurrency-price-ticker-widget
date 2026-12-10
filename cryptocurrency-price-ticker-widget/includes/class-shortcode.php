@@ -20,6 +20,13 @@ if (!class_exists('CPTW_Shortcode')) {
         private $ccpw_rendered_table_ids = array();
 
         /**
+         * Random keys for each Advanced Table printed during this request.
+         *
+         * @var array<string, string[]>
+         */
+        private $ccpw_table_keys = array();
+
+        /**
          * Constructor method to initialize the plugin.
          * Registers the main plugin shortcode for the list widget.
          */
@@ -318,8 +325,9 @@ if (!class_exists('CPTW_Shortcode')) {
                     }
 
                     $coins_list = json_encode($c_id_arr);
+                    $table_key = (string) random_int(100000000, 999999999);
                     $output .= '<div id="' . esc_attr($id) . '" class="' . esc_attr($cls) . '">
-                    <table id="ccpw-datatable-' . esc_attr($post_id) . '"
+                    <table id="ccpw-datatable-' . esc_attr($post_id) . '" data-ccpw-key="' . esc_attr($table_key) . '"
                     data-rtype="' . esc_attr($r_type) . '"
                     data-coin-list="' . esc_attr($coins_list) . '"
                     data-currency-type="' . esc_attr($fiat_currency) . '"
@@ -355,7 +363,7 @@ if (!class_exists('CPTW_Shortcode')) {
                         $output .= $credit_html;
                     }
                     $output .= '</div>';
-                    $this->ccpw_register_rendered_table($post_id);
+                    $this->ccpw_register_rendered_table($post_id, $table_key);
                     break;
             }
 
@@ -696,14 +704,21 @@ if (!class_exists('CPTW_Shortcode')) {
         /**
          * Record a rendered Advanced Table and send its id to the table script.
          *
-         * @param int $post_id Widget post ID.
+         * @param int    $post_id  Widget post ID.
+         * @param string $table_key Random key printed only on this request's table.
          */
-        private function ccpw_register_rendered_table($post_id)
+        private function ccpw_register_rendered_table($post_id, $table_key = '')
         {
             $table_id = 'ccpw-datatable-' . absint($post_id);
 
             if (!in_array($table_id, $this->ccpw_rendered_table_ids, true)) {
                 $this->ccpw_rendered_table_ids[] = $table_id;
+            }
+            if ($table_key !== '') {
+                if (!isset($this->ccpw_table_keys[$table_id])) {
+                    $this->ccpw_table_keys[$table_id] = array();
+                }
+                $this->ccpw_table_keys[$table_id][] = $table_key;
             }
 
             if (!wp_script_is('ccpw-table-script', 'registered')) {
@@ -720,6 +735,7 @@ if (!class_exists('CPTW_Shortcode')) {
                     'ajax_url' => admin_url('admin-ajax.php'),
                     'wp_nonce' => wp_create_nonce('ccpwf-tbl-widget'),
                     'table_ids' => array_values($this->ccpw_rendered_table_ids),
+                    'table_keys' => $this->ccpw_table_keys,
                     'language' => array(
                         'processing' => $loading,
                         'loadingRecords' => $loading,
