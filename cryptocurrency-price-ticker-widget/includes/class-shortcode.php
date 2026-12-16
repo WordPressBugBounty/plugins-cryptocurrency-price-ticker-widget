@@ -91,6 +91,14 @@ if (!class_exists('CPTW_Shortcode')) {
             if (get_post_status($post_id) != 'publish') {
                 return;
             }
+
+            /*
+             *  Return if the id is not a Cryptocurrency Widgets post.
+             *  Other post types can carry custom fields with the same names.
+             */
+            if (get_post_type($post_id) !== 'ccpw') {
+                return;
+            }
             $preview_notice = '';
 
             // Including required WordPress plugin file if not already loaded
@@ -369,7 +377,8 @@ if (!class_exists('CPTW_Shortcode')) {
 
             // Adding dynamic CSS
             $dynamic_styles = $this->ccpw_dynamic_style($type, $post_id, $back_color, $font_color, $ticker_top);
-            $custom_css = current_user_can( 'unfiltered_html' ) ? $custom_css : wp_strip_all_tags( $custom_css );
+            // Same output for every viewer: CSS only, never HTML that could close the style block.
+            $custom_css = str_replace( '<', '', wp_strip_all_tags( (string) $custom_css ) );
             $ccpwcss = "<style type='text/css'>" . $dynamic_styles . $custom_css . "</style>";
 
             // Adding version comment for debugging

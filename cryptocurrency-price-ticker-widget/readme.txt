@@ -4,7 +4,7 @@ Tags: cryptocurrency,coinmarketcap, cryptocurrency price ticker, Crypto Widgets,
 Requires at least:6.0
 Tested up to: 7.2
 Requires PHP:7.2
-Stable tag: 2.10.5
+Stable tag: 2.10.6
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html 
 Donate link: https://coolplugins.net/donate-and-support-cool-plugins/
@@ -183,79 +183,83 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog == 
 
-= Version 2.10.5| 10 December 2026 =
+= Version 2.10.6 | 16 December 2026 =
+* Fixed: Enabled SSL certificate verification for coin price API requests.
+* Fixed: Restricted shortcode rendering to widget posts and ensured custom CSS remains within the style block.
+
+= Version 2.10.5 | 10 December 2026 =
 * Fixed: Advanced Table initialization is now restricted to shortcode-rendered tables.
 * Fixed: Price Table now correctly ignores table-level data attributes.
 
-= Version 2.10.4| 5th December 2026 =
+= Version 2.10.4 | 5th December 2026 =
 * Fixed: Advanced Table script no longer initializes untrusted tables.
 * Fixed: Empty-table text now comes from the plugin, not the table element.
 
-= Version 2.10.3| 16 June 2026 =
+= Version 2.10.3 | 16 June 2026 =
 *  Improved: Cleaned up the notice registration logic for better readability.
 
-= Version 2.10.2| 01 June 2026 =
+= Version 2.10.2 | 01 June 2026 =
 *  Improved: Code Improvements.
 
-= Version 2.10.1| 23 March 2026 =
+= Version 2.10.1 | 23 March 2026 =
 *  Fixed: Wrong plugin slug.
 
-= Version 2.10.0| 23 March 2026 =
+= Version 2.10.0 | 23 March 2026 =
 * Improved: Improved dashboard design and usability.
 
-= Version 2.9.1| 19th January 2026 =
+= Version 2.9.1 | 19th January 2026 =
 * Fixed: Fixed all issues reported by “Plugin Check” plugin.
 
-= Version 2.9.0| 18th December 2025 =
+= Version 2.9.0 | 18th December 2025 =
 * Improvements: Rating div styling.
 
-= Version 2.8.9| 15th November 2025 =
+= Version 2.8.9 | 15th November 2025 =
 * Added: Notice for expired API Key.
 
-= Version 2.8.8| 23rd September 2025 =
+= Version 2.8.8 | 23rd September 2025 =
 * Improvements: Rating div styling.
 
-= Version 2.8.7| 25th August 2025 =
+= Version 2.8.7 | 25th August 2025 =
 * Fixed: Security issues.
 * Improvements: Minor Code improvements.
 
-= Version 2.8.6| 02nd june  2025 =
+= Version 2.8.6 | 02nd june  2025 =
 * Updated: Updated UTM source links.
 * Improvements: Minor Code improvements.
 
-= Version 2.8.5| 22nd May  2025 =
+= Version 2.8.5 | 22nd May  2025 =
 * Improvements: Enhanced user opt-in options for better customization.
 * Added: New API settings for both Free and Pro users.
 
-= Version 2.8.4| 20th May  2025 =
+= Version 2.8.4 | 20th May  2025 =
 * Improvements: Minor code improvements.
 * Added: User opt-in option in plugin.
 
-= Version 2.8.3| 9 December  2024 =
+= Version 2.8.3 | 9 December  2024 =
 * Fixed: Fixed load text domain issue.
 * Fixed: Fixed coins logo issue.
 
-= Version 2.8.2| 30 September 2024 =
+= Version 2.8.2 | 30 September 2024 =
 * Fixed: Resolve minor bugs and security.
 * Improved: Optimization code quality for better performance and maintainability.
 
-= Version 2.8.1| 30 July 2024 =
+= Version 2.8.1 | 30 July 2024 =
 * Fixed: Fixed minor vulnerabilities.
 * Improved: Added escaping and sanitization functions throughout the code.
 * Fixed: Fixed 24 hours changes icon issue in ticker widget .
 
-= Version 2.8.0| 24 July 2024 =
+= Version 2.8.0 | 24 July 2024 =
 * Added: CoinCap API integration.
 * Fixed: Coinpaprika API issue.
 
-= Version 2.7.2| 12 June 2024 =
+= Version 2.7.2 | 12 June 2024 =
 * Fixed: Broken and Default Logo issue.
 
-= Version 2.7.1| 23 May 2024 =
+= Version 2.7.1 | 23 May 2024 =
 * Fixed: Coins data missing bug.
 * Improved:Saved large API response in chunks to avoid server overload.
 
-= Version 2.7.0| 25 April 2024 =
+= Version 2.7.0 | 25 April 2024 =
 
 * Added: Support for CoinMarketCap API.
 * Fixed: Addressed circulating supply issue with Coinpaprika API.
@@ -263,28 +267,28 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * Renamed: Settings menu to "Get Started".
 
 
-= Version 2.6.9| 28 Feb 2024 =
+= Version 2.6.9 | 28 Feb 2024 =
 
 * Fixed: Minor security fix.
 
-= Version 2.6.8| 23 Feb 2024 =
+= Version 2.6.8 | 23 Feb 2024 =
 
 * Fixed: Minor Bug fixes
 
-= Version 2.6.7| 22 Feb 2024 =
+= Version 2.6.7 | 22 Feb 2024 =
 
 * Added: Color settings for advanced table.
 * Updated: All code structure.
 * Updated: All file structure.
 * Improved: Overall code.
 
-= Version 2.6.6| 19 Jan 2024 =
+= Version 2.6.6 | 19 Jan 2024 =
 
 * Fixed: Minor security vulnerabilities.
 * Fixed: Coinpaprika logo display issue.
 * Improved: Overall security measures.
 
-= Version 2.6.5| 30 Nov 2023 =
+= Version 2.6.5 | 30 Nov 2023 =
 
  * Added: Coingecko free api key option.
  * Updated: Option to set cache time.

@@ -62,8 +62,9 @@ jQuery(document).ready(function ($) {
               var $wrap = $("<div>").addClass(classes);
               var $logoSpan = $("<span>").addClass("ccpw_coin_logo");
               if (typeof row.logo === "string" && row.logo.trim() !== "") {
-                // Parse the HTML string in a detached element — never inserted into the live DOM
-                var $parsed = $("<div>").html(row.logo).find("img").first();
+                // Parse the HTML string in an inert document — nothing in it can execute or load
+                var $nodes = $($.parseHTML(row.logo));
+                var $parsed = $nodes.filter("img").add($nodes.find("img")).first();
                 var rawSrc = $parsed.attr("src") || "";
                 var rawAlt = $parsed.attr("alt") || row.name;
                 var safeSrc = ccpw_safe_url(rawSrc); // rejects javascript:, data:, etc.
@@ -160,7 +161,7 @@ jQuery(document).ready(function ($) {
                   )
                   .prop("outerHTML");
               } else {
-                return (html = '<div class="' + classes + ">?</div>");
+                return $("<div>").addClass(classes).text("?").prop("outerHTML");
               }
               break;
             case "total_volume":
@@ -186,7 +187,7 @@ jQuery(document).ready(function ($) {
                   )
                   .prop("outerHTML");
               } else {
-                return (html = '<div class="' + classes + '">?</div>');
+                return $("<div>").addClass(classes).text("?").prop("outerHTML");
               }
               break;
             case "supply":
@@ -211,7 +212,7 @@ jQuery(document).ready(function ($) {
                   )
                   .prop("outerHTML");
               } else {
-                return (html = '<div class="' + classes + '">N/A</div>');
+                return $("<div>").addClass(classes).text("N/A").prop("outerHTML");
               }
               break;
 

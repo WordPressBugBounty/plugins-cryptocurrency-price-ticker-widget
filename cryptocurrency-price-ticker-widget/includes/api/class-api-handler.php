@@ -53,7 +53,7 @@ if (!class_exists('CCPW_api_data')) {
 
                 $request_args = array(
                             'timeout'   => 120,
-                            'sslverify' => false,
+                            'sslverify' => true,
                         );
             
                 if (!empty($coingecko_api_key)) {
@@ -156,7 +156,7 @@ if (!class_exists('CCPW_api_data')) {
 
             $request_args = array(
                             'timeout'   => 120,
-                            'sslverify' => false,
+                            'sslverify' => true,
                         );
             
             if (!empty($cmc_api_key)) {
@@ -247,7 +247,7 @@ if (!class_exists('CCPW_api_data')) {
             $api_url = self::COINCAP_API_ENDPOINT . 'assets?limit=250';
             $request_args = array(
                             'timeout'   => 120,
-                            'sslverify' => false,
+                            'sslverify' => true,
                         );
             
             if (!empty($coincap_api_key)) {
@@ -349,7 +349,7 @@ if (!class_exists('CCPW_api_data')) {
                 $api_url,
                 array(
                     'timeout' => 120,
-                    'sslverify' => false,
+                    'sslverify' => true,
                 )
             );
 
